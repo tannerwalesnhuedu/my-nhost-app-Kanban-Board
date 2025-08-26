@@ -1,0 +1,17 @@
+overwrite: true
+schema:
+  - "https://djydeiyrvwppwuxnnben.hasura.us-east-1.nhost.run/v1/graphql":
+      headers:
+        x-hasura-admin-secret: "TCO!bVIMHT(Tq^_BV%11sRoKYt810*gT"
+documents: "src/**/*.graphql"
+generates:
+  ./src/generated-js/graphql.tsx:   # 👈 MUST be .ts or .tsx
+    plugins:
+      - "typescript"
+      - "typescript-operations"
+      - "typescript-react-apollo"
+    config:
+      useTypeImports: true
+      withHooks: true
+      withHOC: false
+      withComponent: false
